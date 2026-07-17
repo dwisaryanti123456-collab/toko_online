@@ -1,0 +1,369 @@
+:root {
+    /* Palet Warna Baru: Putih Bersih & Aksen Teal */
+    --main-bg-light: #FFFFFF;      /* Latar belakang utama putih bersih */
+    --card-bg-light: #F8F8F8;      /* Latar belakang kartu sedikit abu-abu terang */
+    --text-dark: #333333;          /* Teks gelap utama */
+    --text-medium-gray: #666666;   /* Teks abu-abu sedang untuk detail */
+    --accent-teal: #008080;        /* Warna aksen Teal */
+    --accent-dark-teal: #006666;   /* Teal lebih gelap untuk hover */
+    --border-light: #E0E0E0;       /* Border terang */
+    --shadow-light: rgba(0, 0, 0, 0.08); /* Bayangan lembut */
+    --shadow-hover: rgba(0, 0, 0, 0.15); /* Bayangan sedikit lebih kuat saat hover */
+
+    /* Mapping ke variabel lama Anda */
+    --dark-bg: var(--main-bg-light); /* Background utama jadi putih */
+    --card-bg: var(--card-bg-light); /* Kartu produk jadi abu-abu terang */
+    --text-color: var(--text-dark); /* Teks utama jadi gelap */
+    --accent-color: var(--accent-teal); /* Aksen utama jadi teal */
+    --light-gray: var(--text-dark); /* Digunakan untuk judul card, jadi gelap */
+    --border-color: var(--border-light);
+
+    /* Variabel khusus keranjang.php */
+    --table-header-bg: #EFEFEF; /* Header tabel abu-abu terang */
+    --table-border-color: #D5D5D5; /* Border tabel lembut */
+    --button-primary-bg: var(--accent-teal);
+    --button-primary-hover-bg: var(--accent-dark-teal);
+    --button-primary-text: var(--main-bg-light); /* Teks tombol primary jadi putih */
+    --button-outline-secondary-text: var(--text-dark);
+    --button-outline-secondary-border: var(--text-medium-gray);
+    --button-outline-secondary-hover-bg: var(--text-medium-gray);
+    --button-outline-secondary-hover-text: var(--main-bg-light);
+}
+
+body {
+    background-color: var(--main-bg-light);
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+}
+
+/* --- Global Styles --- */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark); /* Semua heading jadi gelap */
+    font-weight: 600;
+}
+
+p {
+    color: var(--text-dark);
+}
+
+.container {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* --- Card Product Styling --- */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px var(--shadow-light); /* Shadow lembut */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow-hover); /* Shadow sedikit kuat saat hover */
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-dark);
+}
+
+.card-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent-teal); /* Harga produk jadi teal */
+    margin-bottom: 0.5rem;
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: var(--text-medium-gray);
+    font-size: 0.9em;
+    font-weight: 400;
+    display: block;
+    margin-top: 5px;
+}
+
+.badge-best {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--accent-teal); /* Best Seller jadi teal */
+    color: var(--main-bg-light); /* Teks Best Seller jadi putih */
+    padding: 7px 12px;
+    font-size: 0.85em;
+    font-weight: bold;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+    z-index: 10;
+}
+
+/* --- Buttons --- */
+.btn-outline-light {
+    border-color: var(--text-medium-gray);
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--text-dark);
+    color: var(--main-bg-light);
+    border-color: var(--text-dark);
+}
+
+.btn-warning { /* Ini adalah tombol "Beli" */
+    background-color: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: var(--main-bg-light); /* Teks tombol Beli jadi putih */
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: var(--accent-dark-teal);
+    border-color: var(--accent-dark-teal);
+}
+
+/* --- Section Headings --- */
+.section-heading {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+    color: var(--text-dark); /* Heading utama jadi gelap */
+}
+
+.section-heading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -15px;
+    width: 100px;
+    height: 5px;
+    background-color: var(--accent-teal); /* Garis bawah heading jadi teal */
+    border-radius: 3px;
+    box-shadow: 0 0 10px rgba(0, 128, 128, 0.3);
+}
+
+@media (max-width: 768px) {
+    .section-heading {
+        font-size: 2.2rem;
+    }
+}
+@media (max-width: 576px) {
+    .section-heading {
+        font-size: 1.8rem;
+    }
+}
+
+.section-heading::after {
+    bottom: -10px;
+    width: 80px;
+    height: 4px;
+    background-color: var(--accent-teal);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 180px;
+    }
+    .section-heading {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-img-top {
+        height: 160px;
+    }
+    .card-title {
+        font-size: 1rem;
+    }
+    .card-text {
+        font-size: 1rem;
+    }
+    .btn-sm {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
+    .section-heading {
+        font-size: 1.8rem;
+    }
+}
+
+/* Table styling (dari keranjang.php) */
+.table {
+    color: var(--text-dark); /* Teks tabel jadi gelap */
+    border-color: var(--table-border-color);
+}
+
+.table thead th {
+    background-color: var(--table-header-bg);
+    color: var(--text-dark); /* Teks header tabel jadi gelap */
+    border-color: var(--table-border-color);
+    font-weight: 600;
+}
+
+.table tbody tr {
+    background-color: var(--main-bg-light); /* Baris tabel jadi putih */
+    border-color: var(--table-border-color);
+}
+
+.table tbody td {
+    border-color: var(--table-border-color);
+}
+
+/* Warna subtotal */
+.table .text-success {
+    color: var(--accent-teal) !important; /* Subtotal jadi teal */
+}
+
+/* Button styling (khusus keranjang.php) */
+.btn-outline-secondary {
+    border-color: var(--button-outline-secondary-border);
+    color: var(--button-outline-secondary-text);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--button-outline-secondary-hover-bg);
+    color: var(--button-outline-secondary-hover-text);
+    border-color: var(--button-outline-secondary-hover-bg);
+}
+
+.btn-primary {
+    background-color: var(--button-primary-bg);
+    border-color: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--button-primary-hover-bg);
+    border-color: var(--button-primary-hover-bg);
+    color: var(--button-primary-text);
+}
+
+.btn-danger {
+    background-color: #dc3545; /* Merah standar Bootstrap (untuk bahaya/hapus) */
+    border-color: #dc3545;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+/* Footer styling */
+footer {
+    background-color: var(--card-bg-light); /* Footer jadi abu-abu terang */
+    color: var(--text-dark);
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-light);
+}
+
+footer h6 {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+footer hr {
+    background-color: var(--accent-teal); /* Garis footer jadi teal */
+    height: 2px;
+    border: none;
+    opacity: 1;
+}
+
+footer a {
+    color: var(--text-medium-gray);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--text-dark);
+}
+
+footer .text-center.p-3 {
+    background-color: rgba(0, 0, 0, 0.03); /* Sedikit gelap dari footer */
+    color: var(--text-medium-gray);
+    font-size: 0.9rem;
+}
+
+/* Bagian "Jelajahi Kategori Nike" */
+.py-5.bg-dark { /* Ini adalah elemen yang sebelumnya memiliki bg-dark, kita akan override */
+    background-color: var(--main-bg-light) !important; /* Ubah menjadi putih bersih */
+    color: var(--text-dark) !important; /* Teks di sini jadi gelap */
+}
+
+.section-heading.text-light { /* Heading di bagian kategori */
+    color: var(--text-dark) !important; /* Ubah menjadi gelap */
+    background: none; /* Hapus gradasi teks jika ada */
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: unset;
+    background-clip: unset;
+    color: var(--text-dark) !important; /* Pastikan teks tetap gelap */
+    text-shadow: none; /* Hapus bayangan teks */
+}
+
+.section-description {
+    color: var(--text-dark) !important; /* Deskripsi jadi gelap */
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.category-card-description {
+    color: var(--text-dark) !important; /* Deskripsi kartu kategori jadi gelap */
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+p {
+    color: var(--text-dark);
+}
+
+/* Icon kategori */
+.fa-3x {
+    color: var(--accent-teal); /* Warna ikon kategori jadi teal */
+}
+
+/* Tombol "Lihat Lebih Lanjut" di kategori */
+.btn-outline-warning {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--accent-teal);
+    color: var(--main-bg-light); /* Teks hover jadi putih */
+}
